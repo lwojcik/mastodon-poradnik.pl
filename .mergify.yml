@@ -1,6 +1,7 @@
 queue_rules:
   - name: default
-    conditions:
+    merge_method: squash
+    merge_conditions:
       - status-success=deploy/netlify
 
 pull_request_rules:
@@ -11,7 +12,6 @@ pull_request_rules:
       - status-success=deploy/netlify
     actions:
       queue:
-        method: squash
         name: default
   - name: Automatic merge of Snyk dependency upgrades (me)
     conditions:
@@ -22,7 +22,6 @@ pull_request_rules:
       - status-success=deploy/netlify
     actions:
       queue:
-        method: squash
         name: default
   - name: Automatic merge of Dependabot dependency upgrades
     conditions:
@@ -31,7 +30,6 @@ pull_request_rules:
       - status-success=deploy/netlify
     actions:
       queue:
-        method: squash
         name: default
   - name: Ask to resolve conflict
     conditions:
@@ -48,7 +46,6 @@ pull_request_rules:
       - label=ready-to-merge
     actions:
       queue:
-        method: squash
         name: default
   - name: Automatic merge of PRs for main when CI passes and owner approves
     conditions:
@@ -59,5 +56,4 @@ pull_request_rules:
       - label=ready-to-merge
     actions:
       queue:
-        method: squash
         name: default
