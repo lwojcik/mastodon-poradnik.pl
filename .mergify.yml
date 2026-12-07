@@ -3,7 +3,7 @@ pull_request_rules:
     conditions:
       - author=snyk-bot
       - -conflict
-      - status-success=deploy/netlify
+      - check-success=deploy/netlify
     actions:
       merge:
         method: squash
@@ -13,7 +13,7 @@ pull_request_rules:
       - title~=[Snyk]
       - title~=Upgrade
       - -conflict
-      - status-success=deploy/netlify
+      - check-success=deploy/netlify
     actions:
       merge:
         method: squash
@@ -21,7 +21,7 @@ pull_request_rules:
     conditions:
       - author=dependabot[bot]
       - -conflict
-      - status-success=deploy/netlify
+      - check-success=deploy/netlify
     actions:
       merge:
         method: squash
@@ -33,7 +33,7 @@ pull_request_rules:
         message: This pull request is now in conflicts. Could you fix it @{{author}}?
   - name: Automatic merge of owner-made PRs for main when CI passes and owner approves
     conditions:
-      - status-success=deploy/netlify
+      - check-success=deploy/netlify
       - author=lwojcik
       - base=main
       - label!=work-in-progress
@@ -43,7 +43,7 @@ pull_request_rules:
         method: squash
   - name: Automatic merge of PRs for main when CI passes and owner approves
     conditions:
-      - status-success=deploy/netlify
+      - check-success=deploy/netlify
       - base=main
       - label!=work-in-progress
       - approved-reviews-by=lwojcik
