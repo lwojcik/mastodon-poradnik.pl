@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "../variables" as *;
+
 /**
  * Sectioning
  * Container and responsive spacings for header, main, footer
@@ -34,29 +37,29 @@ main {
 
       // Centered viewport
       @if $enable-viewport {
-        @if map-get($breakpoints, "sm") and $enable-viewport {
-          @media (min-width: map-get($breakpoints, "sm")) {
-            max-width: map-get($viewports, "sm");
+        @if map.get($breakpoints, "sm") and $enable-viewport {
+          @media (min-width: map.get($breakpoints, "sm")) {
+            max-width: map.get($viewports, "sm");
             padding-right: 0;
             padding-left: 0;
           }
         }
 
-        @if map-get($breakpoints, "md") and $enable-viewport {
-          @media (min-width: map-get($breakpoints, "md")) {
-            max-width: map-get($viewports, "md");
+        @if map.get($breakpoints, "md") and $enable-viewport {
+          @media (min-width: map.get($breakpoints, "md")) {
+            max-width: map.get($viewports, "md");
           }
         }
 
-        @if map-get($breakpoints, "lg") and $enable-viewport {
-          @media (min-width: map-get($breakpoints, "lg")) {
-            max-width: map-get($viewports, "lg");
+        @if map.get($breakpoints, "lg") and $enable-viewport {
+          @media (min-width: map.get($breakpoints, "lg")) {
+            max-width: map.get($viewports, "lg");
           }
         }
 
-        @if map-get($breakpoints, "xl") and $enable-viewport {
-          @media (min-width: map-get($breakpoints, "xl")) {
-            max-width: map-get($viewports, "xl");
+        @if map.get($breakpoints, "xl") and $enable-viewport {
+          @media (min-width: map.get($breakpoints, "xl")) {
+            max-width: map.get($viewports, "xl");
           }
         }
       }

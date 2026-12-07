@@ -1,21 +1,23 @@
-@import "../../functions";
+@use "sass:color";
+@use "../../functions" as *;
+@use "colors" as *;
 
 // Default: Dark theme
 @mixin dark {
-  --background-color: #{mix($black, $grey-900, 37.5%)};
+  --background-color: #{color.mix($black, $grey-900, 37.5%)};
 
   // Texts colors
   --color: #{$grey-200};
   --h1-color: #{$grey-50};
-  --h2-color: #{mix($grey-100, $grey-50)};
+  --h2-color: #{color.mix($grey-100, $grey-50)};
   --h3-color: #{$grey-100};
-  --h4-color: #{mix($grey-200, $grey-100)};
+  --h4-color: #{color.mix($grey-200, $grey-100)};
   --h5-color: #{$grey-200};
-  --h6-color: #{mix($grey-300, $grey-200)};
+  --h6-color: #{color.mix($grey-300, $grey-200)};
 
   // Muted colors
   --muted-color: #{$grey-500};
-  --muted-border-color: #{mix($grey-900, $grey-800, 75%)};
+  --muted-border-color: #{color.mix($grey-900, $grey-800, 75%)};
 
   // Primary colors
   --primary: #{$primary-600};
@@ -36,8 +38,8 @@
   --contrast-inverse: #{$black};
 
   // Highlighted text (<mark>)
-  --mark-background-color: #{mix($grey-300, $amber-300)};
-  --mark-color: #{mix($black, $grey-900, 37.5%)};
+  --mark-background-color: #{color.mix($grey-300, $amber-300)};
+  --mark-color: #{color.mix($black, $grey-900, 37.5%)};
 
   // Inserted (<ins>) & Deleted (<ins>)
   --ins-color: #{$green-700};
@@ -54,8 +56,8 @@
   --button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 
   // Form elements
-  --form-element-background-color: #{mix($black, $grey-900, 37.5%)};
-  --form-element-border-color: #{mix($grey-800, $grey-700)};
+  --form-element-background-color: #{color.mix($black, $grey-900, 37.5%)};
+  --form-element-border-color: #{color.mix($grey-800, $grey-700)};
   --form-element-color: var(--color);
   --form-element-placeholder-color: var(--muted-color);
   --form-element-active-background-color: var(--form-element-background-color);
@@ -72,12 +74,12 @@
   --form-element-valid-focus-color: #{rgba($green-700, 0.25)};
 
   // Switch (input[type="checkbox"][role="switch"])
-  --switch-background-color: #{mix($grey-800, $grey-700)};
+  --switch-background-color: #{color.mix($grey-800, $grey-700)};
   --switch-color: var(--primary-inverse);
   --switch-checked-background-color: var(--primary);
 
   // Range (input[type="range"])
-  --range-border-color: #{mix($grey-900, $grey-800)};
+  --range-border-color: #{color.mix($grey-900, $grey-800)};
   --range-active-border-color: #{$grey-800};
   --range-thumb-border-color: var(--background-color);
   --range-thumb-color: var(--secondary);
@@ -89,14 +91,14 @@
   --table-row-stripped-background-color: #{rgba($grey-500, 0.05)};
 
   // Code
-  --code-background-color: #{mix($black, $grey-900, 12.5%)};
+  --code-background-color: #{color.mix($black, $grey-900, 12.5%)};
   --code-color: var(--muted-color);
   --code-kbd-background-color: var(--contrast);
   --code-kbd-color: var(--contrast-inverse);
   --code-tag-color: #{hsl(330, 30%, 50%)};
   --code-property-color: #{hsl(185, 30%, 50%)};
   --code-value-color: #{hsl(40, 10%, 50%)};
-  --code-comment-color: #{mix($grey-700, $grey-600)};
+  --code-comment-color: #{color.mix($grey-700, $grey-600)};
 
   // Accordion (<details>)
   --accordion-border-color: var(--muted-border-color);
@@ -108,7 +110,7 @@
   $box-shadow-elevation: 1rem;
   $box-shadow-blur-strengh: 6rem;
   $box-shadow-opacity: 0.06;
-  --card-background-color: #{mix($black, $grey-900, 25%)};
+  --card-background-color: #{color.mix($black, $grey-900, 25%)};
   --card-border-color: var(--card-background-color);
   --card-box-shadow:
     #{($box-shadow-elevation * 0.5 * 0.029)} #{($box-shadow-elevation * 0.029)} #{($box-shadow-blur-strengh * 0.029)} #{rgba($black, ($box-shadow-opacity * 0.283))},
@@ -118,20 +120,20 @@
     #{($box-shadow-elevation * 0.5 * 0.417)} #{($box-shadow-elevation * 0.417)} #{($box-shadow-blur-strengh * 0.417)} #{rgba($black, ($box-shadow-opacity * 0.717))},
     #{($box-shadow-elevation * 0.5)} #{$box-shadow-elevation} #{$box-shadow-blur-strengh} #{rgba($black, $box-shadow-opacity)},
     0 0 0 0.0625rem #{rgba($black, ($box-shadow-opacity * 0.25) )};
-  --card-sectionning-background-color: #{mix($black, $grey-900, 12.5%)};
+  --card-sectionning-background-color: #{color.mix($black, $grey-900, 12.5%)};
 
   // Dropdown (<details role="list">)
   --dropdown-background-color: #{$grey-900};
-  --dropdown-border-color: #{mix($grey-900, $grey-800)};
+  --dropdown-border-color: #{color.mix($grey-900, $grey-800)};
   --dropdown-box-shadow: var(--card-box-shadow);
   --dropdown-color: var(--color);
-  --dropdown-hover-background-color: #{rgba(mix($grey-900, $grey-800), 0.75)};
+  --dropdown-hover-background-color: #{rgba(color.mix($grey-900, $grey-800), 0.75)};
 
   // Modal (<dialog>)
-  --modal-overlay-background-color: #{rgba(mix($grey-900, $grey-800), 0.8)};
+  --modal-overlay-background-color: #{rgba(color.mix($grey-900, $grey-800), 0.8)};
 
   // Progress
-  --progress-background-color: #{mix($grey-900, $grey-800)};
+  --progress-background-color: #{color.mix($grey-900, $grey-800)};
   --progress-color: var(--primary);
 
   // Loading ([aria-busy=true])

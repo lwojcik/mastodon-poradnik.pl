@@ -1,3 +1,5 @@
+@use "../variables" as *;
+
 @if $enable-transitions and $enable-important {
   /**
  * Reduce Motion Features

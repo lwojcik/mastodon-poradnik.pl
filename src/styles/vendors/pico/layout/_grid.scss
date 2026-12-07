@@ -1,3 +1,6 @@
+@use "sass:map";
+@use "../variables" as *;
+
 @if ($enable-classes and $enable-grid) {
   /**
  * Grid
@@ -11,8 +14,8 @@
     grid-template-columns: 1fr;
     margin: 0;
 
-    @if map-get($breakpoints, "lg") {
-      @media (min-width: map-get($breakpoints, "lg")) {
+    @if map.get($breakpoints, "lg") {
+      @media (min-width: map.get($breakpoints, "lg")) {
         grid-template-columns: repeat(auto-fit, minmax(0%, 1fr));
       }
     }

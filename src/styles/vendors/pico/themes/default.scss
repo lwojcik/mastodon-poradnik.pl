@@ -3,19 +3,19 @@
  */
 
 // Variables
-@import "../variables";
-@import "default/colors";
+@use "../variables";
+@use "default/colors";
 
 // Commons styles
-@import "default/styles";
+@use "default/styles";
 
 // Light theme (Default)
 // Can be forced with data-theme="light"
-@import "default/light";
+@use "default/light";
 
 // Dark theme (Auto)
 // Automatically enabled if user has Dark mode enabled
-@import "default/dark";
+@use "default/dark" as *;
 @media only screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     @include dark;
