@@ -60,12 +60,6 @@ module.exports = function (eleventyConfig) {
     includeDoctype: true // Default to include '<!DOCTYPE html>' at the beginning of the file
   });
 
-  eleventyConfig.setDataDeepMerge(true);
-
-  eleventyConfig.addShortcode("currentYear", () => {
-    return DateTime.local().toFormat("yyyy");
-  });
-
   // Define passthrough for assets
   eleventyConfig.addPassthroughCopy({
     assets: "./"

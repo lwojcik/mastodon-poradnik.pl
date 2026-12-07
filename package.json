@@ -22,7 +22,7 @@
     "dev": "npm run start"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^1.0.2",
+    "@11ty/eleventy": "^3.1.8",
     "date-fns": "^2.29.3",
     "eleventy-plugin-emoji": "^1.1.0",
     "eleventy-plugin-external-links": "^1.1.2",
