@@ -49,7 +49,7 @@ Procedura dodawania nowego pytania jest następująca:
 
 Strona jest oparta o generator stron statycznych Eleventy i uruchamia się tak samo, jak większość projektów w Node.js. Do dodawania i edycji pytań uruchomienie projektu nie jest niezbędne - jednak warto to zrobić, aby przetestować wygląd nanoszonej zmiany na żywym projekcie.
 
-Aby uruchomić projekt na swoim komputerze, musisz mieć zainstalowany Node.js w aktualnej wersji LTS (minimum 22.12). Możesz pobrać go ze strony [https://nodejs.org/en/](https://nodejs.org/en/) albo zainstalować za pomocą narzędzia [nvm](https://github.com/nvm-sh/nvm). Następnie postępuj według instrukcji:
+Aby uruchomić projekt na swoim komputerze, musisz mieć zainstalowany Node.js w aktualnej wersji LTS (minimum 22.13). Możesz pobrać go ze strony [https://nodejs.org/en/](https://nodejs.org/en/) albo zainstalować za pomocą narzędzia [nvm](https://github.com/nvm-sh/nvm). Następnie postępuj według instrukcji:
 
 1. Stwórz forka projektu na swoim koncie na GitHubie.
 1. Sklonuj projekt na swój komputer: `git clone git@github.com/twojlogin:mastodon-poradnik.git`.

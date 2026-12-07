@@ -1,7 +1,7 @@
 import markdownIt from "markdown-it";
-import htmlmin from "html-minifier";
+import { minify } from "html-minifier";
 import { format } from "date-fns";
-import pl from "date-fns/locale/pl/index.js";
+import { pl } from "date-fns/locale";
 import { parse } from "node-html-parser";
 import externalLinks from "eleventy-plugin-external-links";
 import emoji from "eleventy-plugin-emoji";
@@ -65,9 +65,9 @@ export default function (eleventyConfig) {
     assets: "./"
   });
 
-  eleventyConfig.addTransform("htmlmin", function (content, outputPath) {
+  eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {
-      return htmlmin.minify(content, {
+      return minify(content, {
         useShortDoctype: true,
         removeComments: true,
         collapseWhitespace: true
