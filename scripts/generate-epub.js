@@ -1,4 +1,4 @@
-import Epub from "epub-gen";
+import { EPub } from "@lesjoursfr/html-to-epub";
 import fs from "node:fs";
 import path from "node:path";
 import siteConfig from "../content/_data/siteConfig.json" with { type: "json" };
@@ -15,14 +15,14 @@ const generateEpub = async () => {
 
   const { epub: epubConfig } = siteConfig;
 
-  await new Epub(
+  await new EPub(
     {
       ...epubConfig,
       verbose: true,
       content: JSON.parse(content)
     },
     epubPath
-  );
+  ).render();
 };
 
 generateEpub();

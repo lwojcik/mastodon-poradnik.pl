@@ -9,7 +9,6 @@
   },
   "homepage": "https://mastodon-poradnik.pl",
   "scripts": {
-    "clean": "rimraf _site",
     "watch:sass": "sass --no-source-map --watch ./src/styles:_site/css",
     "build:sass": "sass --no-source-map src/styles:_site/css",
     "watch:eleventy": "eleventy --serve",
@@ -18,17 +17,17 @@
     "generate-epub": "node ./scripts/generate-epub.js",
     "pregenerate-pdf": "puppeteer browsers install chrome",
     "generate-pdf": "node ./scripts/generate-pdf.js",
-    "start": "npm run clean; npm-run-all build:sass --parallel watch:*",
-    "build": "npm run clean; npm-run-all build:*",
+    "start": "npm-run-all build:sass --parallel watch:*",
+    "build": "npm-run-all build:*",
     "postbuild": "npm run generate-epub; npm run generate-pdf",
     "dev": "npm run start"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
+    "@lesjoursfr/html-to-epub": "^6.2.3",
     "date-fns": "^4.4.0",
     "eleventy-plugin-emoji": "^1.1.0",
     "eleventy-plugin-external-links": "^1.1.2",
-    "epub-gen": "^0.1.0",
     "html-minifier": "^5.5.2",
     "markdown-it": "^15.0.3",
     "node-html-parser": "^9.0.15",
