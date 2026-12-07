@@ -153,6 +153,11 @@ export default function (eleventyConfig) {
     })
   );
 
+  // Pages listing the questions are as fresh as the newest question
+  eleventyConfig.addFilter("latestDate", (collection = []) =>
+    new Date(Math.max(...collection.map((item) => item.date)))
+  );
+
   eleventyConfig.addFilter("getByIndex", (collection = [], value) => {
     if (value < 0) return null;
     return collection[value];

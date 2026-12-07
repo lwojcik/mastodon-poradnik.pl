@@ -12,7 +12,7 @@ layout: base
     <header>
       <hgroup>
       <h1>{{ siteConfig.translation.title }}</h1>
-      <p>Data ostatniej modyfikacji:  {{ page.date|readableDate }}</p>
+      <p>Data ostatniej modyfikacji:  {{ collections.questionDataArray|latestDate|readableDate }}</p>
       </hgroup>
     </header>
     {{ intro.templateContent|safe }}

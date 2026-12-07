@@ -26,7 +26,7 @@ layout: base
     </ul>
     <footer>
       <div class="question-footer">
-        <p>Ostatnio zmodyfikowano: {{ page.date|readableDate }}</p>
+        <p>Ostatnio zmodyfikowano: {{ collections.questionDataArray|latestDate|readableDate }}</p>
         {# <p><a href="#">Zaproponuj zmianę</a> #}
       </div>
     </footer>
