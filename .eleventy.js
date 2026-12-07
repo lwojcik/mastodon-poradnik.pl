@@ -1,12 +1,12 @@
-const markdownIt = require("markdown-it");
-const htmlmin = require("html-minifier");
-const { format } = require("date-fns");
-const { parse } = require("node-html-parser");
-const pl = require("date-fns/locale/pl");
-const externalLinks = require("eleventy-plugin-external-links");
-const siteConfig = require("./content/_data/siteConfig.json");
-const orderedQuestionSlugs = require("./content/_data/orderedQuestionSlugs.json");
-const Epub = require("epub-gen");
+import markdownIt from "markdown-it";
+import { minify } from "html-minifier";
+import { format } from "date-fns";
+import { pl } from "date-fns/locale";
+import { parse } from "node-html-parser";
+import externalLinks from "eleventy-plugin-external-links";
+import emoji from "eleventy-plugin-emoji";
+import siteConfig from "./content/_data/siteConfig.json" with { type: "json" };
+import orderedQuestionSlugs from "./content/_data/orderedQuestionSlugs.json" with { type: "json" };
 
 const MARKDOWN_OPTIONS = {
   html: true,
@@ -16,7 +16,7 @@ const MARKDOWN_OPTIONS = {
   breaks: true
 };
 
-module.exports = function (eleventyConfig) {
+export default function (eleventyConfig) {
   eleventyConfig.addLayoutAlias("base", "layouts/base.njk");
   eleventyConfig.addLayoutAlias("full", "layouts/full.njk");
   eleventyConfig.addLayoutAlias("question", "layouts/question.njk");
@@ -27,25 +27,35 @@ module.exports = function (eleventyConfig) {
     return new markdownIt(MARKDOWN_OPTIONS).renderInline(str);
   });
 
-  eleventyConfig.addFilter("localizeLinks", (content) => {
+  const rewriteLocalLinks = (content, rewrite) => {
     const root = parse(content);
-    const links = root.querySelectorAll("a");
 
-    if (links) {
-      links.forEach((link) => {
-        if (!link.classList.contains("skip-localizing")) {
-          const href = link.getAttribute("href");
-          if (href && href.startsWith("/")) {
-            const newHref = `#${href.replace(/\//g, "")}`;
-            link.setAttribute("href", newHref);
-          }
+    root.querySelectorAll("a").forEach((link) => {
+      if (!link.classList.contains("skip-localizing")) {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("/")) {
+          link.setAttribute("href", rewrite(href));
         }
-      });
-      // const newContent = root.toString();
-      return root.toString();
-    }
-    return content;
-  });
+      }
+    });
+
+    return root.toString();
+  };
+
+  // Single-page versions (web and PDF): questions are anchors on the same page
+  eleventyConfig.addFilter("localizeLinks", (content) =>
+    rewriteLocalLinks(content, (href) => `#${href.replace(/\//g, "")}`)
+  );
+
+  // EPUB: every question is a separate file named after its slug
+  eleventyConfig.addFilter("localizeLinksForEpub", (content) =>
+    rewriteLocalLinks(content, (href) => {
+      const slug = href.replace(/\//g, "");
+      return orderedQuestionSlugs.includes(slug)
+        ? `${slug}.xhtml`
+        : new URL(href, siteConfig.translation.url).href;
+    })
+  );
 
   eleventyConfig.addFilter("filterHtmlForEpub", (content) => {
     return content.replace(/"/g, '\\"').replace(/(\r\n|\n|\r)/gm, "");
@@ -60,20 +70,14 @@ module.exports = function (eleventyConfig) {
     includeDoctype: true // Default to include '<!DOCTYPE html>' at the beginning of the file
   });
 
-  eleventyConfig.setDataDeepMerge(true);
-
-  eleventyConfig.addShortcode("currentYear", () => {
-    return DateTime.local().toFormat("yyyy");
-  });
-
   // Define passthrough for assets
   eleventyConfig.addPassthroughCopy({
     assets: "./"
   });
 
-  eleventyConfig.addTransform("htmlmin", function (content, outputPath) {
+  eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {
-      return htmlmin.minify(content, {
+      return minify(content, {
         useShortDoctype: true,
         removeComments: true,
         collapseWhitespace: true
@@ -163,7 +167,7 @@ module.exports = function (eleventyConfig) {
     new Date().getFullYear().toString()
   );
 
-  eleventyConfig.addPlugin(require("eleventy-plugin-emoji"));
+  eleventyConfig.addPlugin(emoji);
 
   return {
     dir: {

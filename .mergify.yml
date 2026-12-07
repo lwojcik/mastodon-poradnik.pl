@@ -1,8 +1,3 @@
-queue_rules:
-  - name: default
-    conditions:
-      - status-success=deploy/netlify
-
 pull_request_rules:
   - name: Automatic merge of Snyk dependency upgrades (bot)
     conditions:
@@ -10,9 +5,8 @@ pull_request_rules:
       - -conflict
       - status-success=deploy/netlify
     actions:
-      queue:
+      merge:
         method: squash
-        name: default
   - name: Automatic merge of Snyk dependency upgrades (me)
     conditions:
       - author=lwojcik
@@ -21,18 +15,16 @@ pull_request_rules:
       - -conflict
       - status-success=deploy/netlify
     actions:
-      queue:
+      merge:
         method: squash
-        name: default
   - name: Automatic merge of Dependabot dependency upgrades
     conditions:
       - author=dependabot[bot]
       - -conflict
       - status-success=deploy/netlify
     actions:
-      queue:
+      merge:
         method: squash
-        name: default
   - name: Ask to resolve conflict
     conditions:
       - conflict
@@ -47,9 +39,8 @@ pull_request_rules:
       - label!=work-in-progress
       - label=ready-to-merge
     actions:
-      queue:
+      merge:
         method: squash
-        name: default
   - name: Automatic merge of PRs for main when CI passes and owner approves
     conditions:
       - status-success=deploy/netlify
@@ -58,6 +49,5 @@ pull_request_rules:
       - approved-reviews-by=lwojcik
       - label=ready-to-merge
     actions:
-      queue:
+      merge:
         method: squash
-        name: default
