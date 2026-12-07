@@ -1,5 +1,5 @@
 import markdownIt from "markdown-it";
-import { minify } from "html-minifier";
+import { minify } from "html-minifier-terser";
 import { format } from "date-fns";
 import { pl } from "date-fns/locale";
 import { parse } from "node-html-parser";
@@ -77,7 +77,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addTransform("htmlmin", async function (content, outputPath) {
     if (outputPath && outputPath.endsWith(".html")) {
-      return minify(content, {
+      return await minify(content, {
         useShortDoctype: true,
         removeComments: true,
         collapseWhitespace: true
