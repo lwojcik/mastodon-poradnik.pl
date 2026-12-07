@@ -1,12 +1,12 @@
-const path = require("path");
-const fs = require("fs");
-const puppeteer = require("puppeteer");
-const siteConfig = require("../content/_data/siteConfig.json");
+import path from "node:path";
+import fs from "node:fs";
+import puppeteer from "puppeteer";
+import siteConfig from "../content/_data/siteConfig.json" with { type: "json" };
 
 const generatePdf = async () => {
   console.log("Generating PDF file...");
 
-  const rootPath = path.join(__dirname, "..", "_site");
+  const rootPath = path.join(import.meta.dirname, "..", "_site");
 
   const htmlContentPath = path.join(rootPath, "czytaj", "czytaj-pdf.html");
 

@@ -1,12 +1,12 @@
-const markdownIt = require("markdown-it");
-const htmlmin = require("html-minifier");
-const { format } = require("date-fns");
-const { parse } = require("node-html-parser");
-const pl = require("date-fns/locale/pl");
-const externalLinks = require("eleventy-plugin-external-links");
-const siteConfig = require("./content/_data/siteConfig.json");
-const orderedQuestionSlugs = require("./content/_data/orderedQuestionSlugs.json");
-const Epub = require("epub-gen");
+import markdownIt from "markdown-it";
+import htmlmin from "html-minifier";
+import { format } from "date-fns";
+import pl from "date-fns/locale/pl/index.js";
+import { parse } from "node-html-parser";
+import externalLinks from "eleventy-plugin-external-links";
+import emoji from "eleventy-plugin-emoji";
+import siteConfig from "./content/_data/siteConfig.json" with { type: "json" };
+import orderedQuestionSlugs from "./content/_data/orderedQuestionSlugs.json" with { type: "json" };
 
 const MARKDOWN_OPTIONS = {
   html: true,
@@ -16,7 +16,7 @@ const MARKDOWN_OPTIONS = {
   breaks: true
 };
 
-module.exports = function (eleventyConfig) {
+export default function (eleventyConfig) {
   eleventyConfig.addLayoutAlias("base", "layouts/base.njk");
   eleventyConfig.addLayoutAlias("full", "layouts/full.njk");
   eleventyConfig.addLayoutAlias("question", "layouts/question.njk");
@@ -157,7 +157,7 @@ module.exports = function (eleventyConfig) {
     new Date().getFullYear().toString()
   );
 
-  eleventyConfig.addPlugin(require("eleventy-plugin-emoji"));
+  eleventyConfig.addPlugin(emoji);
 
   return {
     dir: {

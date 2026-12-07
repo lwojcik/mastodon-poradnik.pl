@@ -2,6 +2,7 @@
   "name": "mastodon-poradnik",
   "version": "2.0.0",
   "private": true,
+  "type": "module",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/lwojcik/Mastodon-Poradnik/issues"
