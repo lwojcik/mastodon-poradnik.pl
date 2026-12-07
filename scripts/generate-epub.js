@@ -19,6 +19,7 @@ const generateEpub = async () => {
     {
       ...epubConfig,
       verbose: true,
+      customNcxTocTemplatePath: path.join(import.meta.dirname, "epub-toc.ncx.ejs"),
       content: JSON.parse(content)
     },
     epubPath
