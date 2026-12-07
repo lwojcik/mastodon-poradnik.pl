@@ -9,8 +9,9 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="me" href="https://hachyderm.io/@lukem" title="@lukem@hachyderm.io">
-    <meta name="fediverse:creator" content="@lukem@hachyderm.io">
+    {%- set fedi = siteConfig.translation.author.mastodon.en %}
+    <link rel="me" href="{{ fedi.url }}" title="{{ fedi.handle }}">
+    <meta name="fediverse:creator" content="{{ fedi.handle }}">
     {% include "partials/head/canonical.njk" %}
   </head>
   <body>
