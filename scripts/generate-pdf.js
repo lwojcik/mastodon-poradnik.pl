@@ -1,9 +1,9 @@
 const path = require("path");
 const fs = require("fs");
-const html_to_pdf = require("html-pdf-node");
+const puppeteer = require("puppeteer");
 const siteConfig = require("../content/_data/siteConfig.json");
 
-const generatePdf = () => {
+const generatePdf = async () => {
   console.log("Generating PDF file...");
 
   const rootPath = path.join(__dirname, "..", "_site");
@@ -14,10 +14,6 @@ const generatePdf = () => {
     encoding: "utf8",
     flag: "r"
   });
-
-  const file = {
-    content
-  };
 
   const options = {
     format: siteConfig.pdf.format,
@@ -35,7 +31,17 @@ const generatePdf = () => {
       '<div style="text-align: right;width: 297mm;font-size: 10px;"><span style="margin-right: 1cm">str. <span class="pageNumber"></span> z <span class="totalPages"></span></span></div>'
   };
 
-  html_to_pdf.generatePdf(file, options);
+  const browser = await puppeteer.launch({
+    args: ["--no-sandbox", "--disable-setuid-sandbox"]
+  });
+
+  try {
+    const page = await browser.newPage();
+    await page.setContent(content, { waitUntil: "networkidle0" });
+    await page.pdf(options);
+  } finally {
+    await browser.close();
+  }
 };
 
 generatePdf();

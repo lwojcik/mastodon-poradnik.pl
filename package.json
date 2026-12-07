@@ -15,6 +15,7 @@
     "build:eleventy": "eleventy",
     "debug": "DEBUG=Eleventy* npm run watch:eleventy",
     "generate-epub": "node ./scripts/generate-epub.js",
+    "pregenerate-pdf": "puppeteer browsers install chrome",
     "generate-pdf": "node ./scripts/generate-pdf.js",
     "start": "npm run clean; npm-run-all build:sass --parallel watch:*",
     "build": "npm run clean; npm-run-all build:*",
@@ -31,7 +32,6 @@
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-inclusive-language": "^2.2.0",
     "html-minifier": "^4.0.0",
-    "html-pdf-node": "^1.0.8",
     "lodash": "^4.17.21",
     "markdown-it": "^13.0.1",
     "markdown-it-anchor": "^8.6.6",
@@ -40,6 +40,7 @@
     "npm-run-all": "^4.1.5",
     "pdf-creator-node": "^2.3.5",
     "prettier": "^2.7.1",
+    "puppeteer": "^26.0.0",
     "sass": "^1.57.1"
   }
 }
