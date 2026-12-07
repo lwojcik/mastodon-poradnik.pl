@@ -11,7 +11,8 @@ permalink: /czytaj/epub.json
   {%- set question = collections.questionDataObject[questionSlug] -%}
   {
     "title": "{{ question.data.title }}",
-    "data": "{{ question.templateContent|localizeLinks|filterHtmlForEpub|safe }}"
+    "filename": "{{ question.data.slug }}",
+    "data": "{{ question.templateContent|localizeLinksForEpub|filterHtmlForEpub|safe }}"
   }{%- if not loop.last %},{% endif %}
 {%- endfor -%}
 ]

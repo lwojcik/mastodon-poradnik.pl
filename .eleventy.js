@@ -27,25 +27,35 @@ export default function (eleventyConfig) {
     return new markdownIt(MARKDOWN_OPTIONS).renderInline(str);
   });
 
-  eleventyConfig.addFilter("localizeLinks", (content) => {
+  const rewriteLocalLinks = (content, rewrite) => {
     const root = parse(content);
-    const links = root.querySelectorAll("a");
 
-    if (links) {
-      links.forEach((link) => {
-        if (!link.classList.contains("skip-localizing")) {
-          const href = link.getAttribute("href");
-          if (href && href.startsWith("/")) {
-            const newHref = `#${href.replace(/\//g, "")}`;
-            link.setAttribute("href", newHref);
-          }
+    root.querySelectorAll("a").forEach((link) => {
+      if (!link.classList.contains("skip-localizing")) {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("/")) {
+          link.setAttribute("href", rewrite(href));
         }
-      });
-      // const newContent = root.toString();
-      return root.toString();
-    }
-    return content;
-  });
+      }
+    });
+
+    return root.toString();
+  };
+
+  // Single-page versions (web and PDF): questions are anchors on the same page
+  eleventyConfig.addFilter("localizeLinks", (content) =>
+    rewriteLocalLinks(content, (href) => `#${href.replace(/\//g, "")}`)
+  );
+
+  // EPUB: every question is a separate file named after its slug
+  eleventyConfig.addFilter("localizeLinksForEpub", (content) =>
+    rewriteLocalLinks(content, (href) => {
+      const slug = href.replace(/\//g, "");
+      return orderedQuestionSlugs.includes(slug)
+        ? `${slug}.xhtml`
+        : new URL(href, siteConfig.translation.url).href;
+    })
+  );
 
   eleventyConfig.addFilter("filterHtmlForEpub", (content) => {
     return content.replace(/"/g, '\\"').replace(/(\r\n|\n|\r)/gm, "");
