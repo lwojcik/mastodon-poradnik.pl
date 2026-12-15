@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { RenderPlugin } from "@11ty/eleventy";
 import * as pagefind from "pagefind";
 import markdownIt from "markdown-it";
 import { minify } from "html-minifier-terser";
@@ -159,6 +160,31 @@ export default function (eleventyConfig) {
     });
 
     return data;
+  });
+
+  // Provides the renderContent filter used by the Markdown versions
+  eleventyConfig.addPlugin(RenderPlugin);
+
+  // Question source without front matter, for the Markdown versions (llms.txt)
+  eleventyConfig.addFilter("rawMarkdown", (inputPath) =>
+    fs
+      .readFileSync(inputPath, "utf8")
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
+      .replaceAll("](/", `](${siteConfig.translation.url}/`)
+      // plain emoji instead of the accessible HTML span
+      .replace(/\{% emoji "([^"]+)"(?:, "[^"]*")? %\}/g, "$1")
+  );
+
+  // Headings one level deeper, outside of code blocks
+  eleventyConfig.addFilter("demoteHeadings", (markdown) => {
+    let inCode = false;
+    return markdown
+      .split("\n")
+      .map((line) => {
+        if (/^\s*(```|~~~)/.test(line)) inCode = !inCode;
+        return !inCode && /^#{1,5} /.test(line) ? `#${line}` : line;
+      })
+      .join("\n");
   });
 
   eleventyConfig.addFilter("findIndexBySlug", (collection = [], value) =>
