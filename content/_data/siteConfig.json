@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Mastodon Poradnik"
+    "title": "Mastodon Poradnik",
+    "description": "Polskojęzyczny poradnik o Mastodonie i fediwersum w formie pytań i odpowiedzi."
   },
   "original": {
     "title": "An Increasingly Less-Brief Guide to Mastodon",

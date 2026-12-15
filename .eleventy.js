@@ -214,6 +214,138 @@ export default function (eleventyConfig) {
     (path) => new URL(path, siteConfig.translation.url)
   );
 
+  // Description, Open Graph and structured data (JSON-LD) for every page
+  const escapeHtml = (text) =>
+    text
+      .replaceAll("&", "&amp;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+
+  // Block elements become line breaks, inline tags just disappear
+  const plainText = (html) =>
+    html
+      .replace(/<\/(p|li|h[1-6]|blockquote|pre|tr)>|<br\s*\/?>/g, "\n")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&rarr;/g, "→")
+      .replace(/&larr;/g, "←")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .replace(/[ \t]+/g, " ")
+      .replace(/ ?\n ?/g, "\n")
+      .replace(/\n{2,}/g, "\n")
+      .trim();
+
+  const oneLine = (text) => text.replace(/\s+/g, " ").trim();
+
+  const excerpt = (text, length = 160) => {
+    if (text.length <= length) return text;
+    return `${text.slice(0, length).replace(/\s+\S*$/, "")}…`;
+  };
+
+  eleventyConfig.addShortcode("seo", function () {
+    const { title, slug, tags, collections, page } = this.ctx;
+    const { meta, translation, original } = siteConfig;
+    const isQuestion = Array.isArray(tags) && tags.includes("question");
+    const url = new URL(`${slug ?? ""}${slug ? "/" : ""}`, translation.url)
+      .href;
+    const pageTitle = title ? `${title} - ${meta.title}` : meta.title;
+    const answer = isQuestion
+      ? plainText(collections.questionDataObject[slug].templateContent)
+      : "";
+    // The description is the start of the answer: paragraphs only, no headings
+    const paragraphs = isQuestion
+      ? [
+          ...collections.questionDataObject[slug].templateContent.matchAll(
+            /<p[^>]*>(.*?)<\/p>/gs
+          )
+        ]
+          .map(([, html]) => oneLine(plainText(html)))
+          .join(" ")
+      : "";
+    const description = isQuestion
+      ? excerpt(paragraphs || answer)
+      : meta.description;
+
+    const tag = (attributes) =>
+      `<meta ${Object.entries(attributes)
+        .map(([name, value]) => `${name}="${escapeHtml(value)}"`)
+        .join(" ")}>`;
+
+    const tags_ = [
+      tag({ name: "description", content: description }),
+      tag({ property: "og:site_name", content: meta.title }),
+      tag({ property: "og:locale", content: "pl_PL" }),
+      tag({ property: "og:type", content: isQuestion ? "article" : "website" }),
+      tag({ property: "og:title", content: title || meta.title }),
+      tag({ property: "og:description", content: description }),
+      tag({ property: "og:url", content: url })
+    ];
+
+    const structured = [];
+    if (isQuestion) {
+      const modified = new Date(page.date).toISOString();
+      structured.push(
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: title,
+          description,
+          url,
+          mainEntityOfPage: url,
+          inLanguage: "pl",
+          dateModified: modified,
+          author: {
+            "@type": "Person",
+            name: translation.author.name,
+            url: translation.author.url
+          },
+          license: translation.license.url,
+          isBasedOn: {
+            "@type": "CreativeWork",
+            name: original.title,
+            url: original.url,
+            author: { "@type": "Person", name: original.author.name }
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: "pl",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: title,
+              acceptedAnswer: { "@type": "Answer", text: answer }
+            }
+          ]
+        }
+      );
+    } else if (!slug) {
+      structured.push({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: translation.title,
+        url: translation.url,
+        inLanguage: "pl",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${translation.url}/?q={search_term_string}`,
+          "query-input": "required name=search_term_string"
+        }
+      });
+    }
+
+    const json = structured.length
+      ? `<script type="application/ld+json">${JSON.stringify(structured).replaceAll("<", "\\u003c")}</script>`
+      : "";
+    return [...tags_, json].filter(Boolean).join("\n    ");
+  });
+
   eleventyConfig.addShortcode("currentYear", () =>
     new Date().getFullYear().toString()
   );

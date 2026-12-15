@@ -15,6 +15,7 @@
     <link rel="me" href="{{ fedi.url }}" title="{{ fedi.handle }}">
     <meta name="fediverse:creator" content="{{ fedi.handle }}">
     {% include "partials/head/canonical.njk" %}
+    {% seo %}
     {%- if tags and "question" in tags %}
     <link rel="alternate" type="text/markdown" href="/{{ slug }}.md">
     {%- endif %}
