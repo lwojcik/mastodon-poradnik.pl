@@ -40,10 +40,8 @@
       "name": "Łukasz Wójcik",
       "url": "https://lukaszwojcik.net",
       "mastodon": {
-        "en": {
-          "url": "https://hachyderm.io/@lukem",
-          "handle": "@lukem@hachyderm.io"
-        }
+        "url": "https://hachyderm.io/@lukem",
+        "handle": "@lukem@hachyderm.io"
       }
     }
   },

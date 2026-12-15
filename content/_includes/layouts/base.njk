@@ -1,38 +1,41 @@
 <!doctype html>
 <html lang="pl">
-  <head>
-    <meta charset="utf-8">
-    <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{%- if title -%}{{ title }} - {% endif -%}{{ siteConfig.meta.title }}</title>
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.webmanifest">
-    {%- set fedi = siteConfig.translation.author.mastodon.en %}
-    <link rel="me" href="{{ fedi.url }}" title="{{ fedi.handle }}">
-    <meta name="fediverse:creator" content="{{ fedi.handle }}">
-    {% include "partials/head/canonical.njk" %}
-    {% seo %}
-    {%- if tags and "question" in tags %}
-    <link rel="alternate" type="text/markdown" href="/{{ slug }}.md">
-    {%- endif %}
-  </head>
-  <body>
-    <a class="skip-to-content-link" href="#content">
-      Przeskocz do treści
-    </a>
 
-    {% include "partials/header.njk" %}
+<head>
+  <meta charset="utf-8">
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t } catch (e) { }</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{%- if title -%}{{ title }} - {% endif -%}{{ siteConfig.meta.title }}</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  {%- set fedi = siteConfig.translation.author.mastodon %}
+  <link rel="me" href="{{ fedi.url }}" title="{{ fedi.handle }}">
+  <meta name="fediverse:creator" content="{{ fedi.handle }}">
+  {% include "partials/head/canonical.njk" %}
+  {% seo %}
+  {%- if tags and "question" in tags %}
+  <link rel="alternate" type="text/markdown" href="/{{ slug }}.md">
+  {%- endif %}
+</head>
 
-    <div id="search" hidden></div>
+<body>
+  <a class="skip-to-content-link" href="#content">
+    Przeskocz do treści
+  </a>
 
-    {{ content|safe }}
+  {% include "partials/header.njk" %}
 
-    {% include "partials/footer.njk" %}
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/js/scripts.js" defer></script>
-  </body>
+  <div id="search" hidden></div>
+
+  {{ content|safe }}
+
+  {% include "partials/footer.njk" %}
+  <script src="/pagefind/pagefind-ui.js" defer></script>
+  <script src="/js/scripts.js" defer></script>
+</body>
+
 </html>

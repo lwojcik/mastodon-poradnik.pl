@@ -23,5 +23,5 @@ Jeszcze więcej linków do ciekawych materiałów o Mastodonie znajdziesz w [wik
 
 A jeśli nadal nie możesz znaleźć odpowiedzi na swoje pytanie, możesz także skontaktować się z:
 
-- autorem tłumaczenia: [{{ siteConfig.translation.author.mastodon.en.url }}]({{ siteConfig.translation.author.mastodon.en.url }})
+- autorem tłumaczenia: [{{ siteConfig.translation.author.mastodon.url }}]({{ siteConfig.translation.author.mastodon.url }})
 - autorką oryginalnej (anglojęzycznej) wersji tego poradnika: [{{ siteConfig.original.author.mastodon.url }}]({{ siteConfig.original.author.mastodon.url }})
