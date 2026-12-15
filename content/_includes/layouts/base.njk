@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{%- if title -%}{{ title }} - {% endif -%}{{ siteConfig.meta.title }}</title>
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -22,9 +23,12 @@
 
     {% include "partials/header.njk" %}
 
+    <div id="search" hidden></div>
+
     {{ content|safe }}
 
     {% include "partials/footer.njk" %}
+    <script src="/pagefind/pagefind-ui.js" defer></script>
     <script src="/js/scripts.js" defer></script>
   </body>
 </html>

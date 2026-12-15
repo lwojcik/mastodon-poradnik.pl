@@ -126,7 +126,8 @@ nav li + li {
 
 header nav a,
 footer nav a,
-.theme-switcher {
+.theme-switcher,
+.search-toggle {
   display: inline-block;
   padding: 0.2rem 0.6rem;
   border-radius: 0.4rem;
@@ -134,15 +135,22 @@ footer nav a,
   text-decoration: none;
 }
 
-header nav .theme-switcher {
+header nav .theme-switcher,
+header nav .search-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
 
+.search-toggle[hidden] {
+  display: none !important;
+}
+
 header nav a:hover,
 footer nav a:hover,
 .theme-switcher:hover,
+.search-toggle:hover,
+.search-toggle[aria-expanded="true"],
 header nav a[aria-current] {
   background: var(--code-bg);
   color: var(--fg);
@@ -174,6 +182,69 @@ body > header {
   padding: 1rem 0;
   border-bottom: 1px solid var(--rule);
   font: 0.9375rem var(--sans);
+}
+
+#search {
+  margin-top: 1rem;
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--link);
+  --pagefind-ui-text: var(--fg);
+  --pagefind-ui-background: var(--bg);
+  --pagefind-ui-border: var(--rule);
+  --pagefind-ui-tag: var(--code-bg);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 8px;
+  --pagefind-ui-font: var(--sans);
+}
+
+#search .pagefind-ui__search-input {
+  background-color: var(--code-bg);
+  border-color: transparent;
+  border-radius: 999px;
+  font-weight: 400;
+  box-shadow: inset 0 1px 2px light-dark(#0001, #0006);
+}
+
+#search .pagefind-ui__search-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+#search .pagefind-ui__search-input:focus {
+  outline: none;
+  border-color: var(--link);
+  background-color: var(--bg);
+}
+
+#search .pagefind-ui__search-input,
+#search .pagefind-ui__search-clear {
+  font-size: 1rem;
+}
+
+#search .pagefind-ui__search-clear {
+  right: 0.5rem;
+  padding: 0 0.75rem;
+  background: transparent;
+  color: var(--muted);
+}
+
+#search .pagefind-ui__search-clear:hover {
+  color: var(--fg);
+}
+
+/* The whole result (title and excerpt) is one big link */
+#search .pagefind-ui__result {
+  position: relative;
+}
+
+#search .pagefind-ui__result-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#search .pagefind-ui__result:hover .pagefind-ui__result-link {
+  text-decoration: underline;
 }
 
 .brand {
@@ -283,6 +354,7 @@ body > footer {
   header nav a,
   footer nav a,
   .theme-switcher,
+  .search-toggle,
   nav[aria-label="breadcrumb"] a {
     display: inline-flex;
     align-items: center;

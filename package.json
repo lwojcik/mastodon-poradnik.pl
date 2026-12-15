@@ -14,7 +14,7 @@
     "pregenerate-pdf": "puppeteer browsers install chrome",
     "generate-pdf": "node ./scripts/generate-pdf.js",
     "start": "eleventy --serve",
-    "build": "eleventy",
+    "build": "eleventy && pagefind --site _site",
     "postbuild": "npm run generate-epub; npm run generate-pdf",
     "dev": "npm run start"
   },
@@ -25,6 +25,7 @@
     "html-minifier-terser": "^7.2.0",
     "markdown-it": "^15.0.3",
     "node-html-parser": "^9.0.15",
+    "pagefind": "^1.6.0",
     "prettier": "^3.10.2",
     "puppeteer": "^26.0.0"
   }

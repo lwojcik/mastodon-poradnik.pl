@@ -13,12 +13,15 @@ date: git Last Modified
     </ul>
   </nav>
 
-  <article id="content">
+  <article id="content" data-pagefind-body>
     <header>
       <h1>{{ title }}</h1>
     </header>
+    {%- if searchKeywords[slug] %}
+    <span hidden data-pagefind-weight="20" data-pagefind-meta="keywords">{{ searchKeywords[slug] | join(", ") }}</span>
+    {%- endif %}
     {{ content | safe }}
-    <footer>
+    <footer data-pagefind-ignore>
       {% include "partials/navigation.njk" %}
     </footer>
   </article>

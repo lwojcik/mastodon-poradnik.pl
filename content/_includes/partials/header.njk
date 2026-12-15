@@ -6,6 +6,10 @@
   <nav aria-label="Nawigacja główna">
     <ul>
       <li><a href="/pytania/"{% if page.url == "/pytania/" %} aria-current="page"{% endif %}>Pytania</a></li>
+      <li><button type="button" class="search-toggle" aria-controls="search" aria-expanded="false" hidden>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Szukaj</span>
+      </button></li>
       <li><button type="button" class="theme-switcher">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
         <span>Tryb ciemny</span>
