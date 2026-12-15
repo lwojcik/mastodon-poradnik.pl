@@ -46,17 +46,6 @@
       }
     }
   },
-  "search": {
-    "engine": {
-      "name": "DuckDuckGo",
-      "url": "https://duckduckgo.com/"
-    },
-    "action": "https://duckduckgo.com",
-    "domain": "mastodon-poradnik.pl",
-    "placeholder": "Wyszukaj…",
-    "label": "Wyszukaj w poradniku za pomocą DuckDuckGo",
-    "submit": "Szukaj"
-  },
   "epub": {
     "title": "Niezbyt zwięzłe wprowadzenie do Mastodona",
     "author": "Noëlle Anthony x Łukasz Wójcik",

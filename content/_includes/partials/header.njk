@@ -1,34 +1,15 @@
-<nav class="container-fluid">
-  <ul>
-    <li>
-      <a class="skip-localizing" href="/" aria-label="Powrót do strony głównej">
-        {% include "svg/logo.svg" %}
-        <strong>{{ siteConfig.translation.title }}</strong>
-      </a>
-    </li>
-    <li>
-      
-    </li>
-  </ul>
-  <ul>
-    <li>
-      <button class="contrast theme-switcher">Tryb ciemny</button>
-    </li>
-        <li>
-      <a href="/pdf" aria-label="Repozytorium poradnika w serwisie GitHub">
-        <span>Czytaj PDF</span>
-      </a>
-    </li>
-        <li>
-      <a href="/epub" aria-label="Repozytorium poradnika w serwisie GitHub">
-        <span>Czytaj EPUB</span>
-      </a>
-    </li>
-    <li>
-      <a href="https://github.com/lwojcik/mastodon-poradnik" aria-label="Repozytorium poradnika w serwisie GitHub">
-        {% include "svg/github.svg" %}
-        <span>GitHub</span>
-      </a>
-    </li>
-  </ul>
-</nav>
+<header>
+  <a class="brand skip-localizing" href="/" aria-label="Powrót do strony głównej">
+    {% include "svg/logo.svg" %}
+    <strong>{{ siteConfig.translation.title }}</strong>
+  </a>
+  <nav aria-label="Nawigacja główna">
+    <ul>
+      <li><a href="/pytania/"{% if page.url == "/pytania/" %} aria-current="page"{% endif %}>Pytania</a></li>
+      <li><button type="button" class="theme-switcher">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        <span>Tryb ciemny</span>
+      </button></li>
+    </ul>
+  </nav>
+</header>

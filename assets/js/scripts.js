@@ -1,43 +1,23 @@
-const switchToDarkLabel = "Tryb ciemny";
-const switchToLightLabel = "Tryb jasny";
-const htmlThemeAttribute = "data-theme";
-const themeKey = "theme";
-const darkValue = "dark";
-const lightValue = "light";
+const root = document.documentElement;
+const button = document.querySelector(".theme-switcher");
+const label = button.querySelector("span");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-const switchToDark = () => {
-  document.querySelector("html").setAttribute(htmlThemeAttribute, darkValue);
-  document.querySelector(".theme-switcher").innerText = switchToLightLabel;
+const isDark = () =>
+  root.dataset.theme ? root.dataset.theme === "dark" : prefersDark.matches;
+
+const render = () => {
+  label.textContent = isDark() ? "Tryb jasny" : "Tryb ciemny";
 };
 
-const switchToLight = () => {
-  document.querySelector("html").setAttribute(htmlThemeAttribute, lightValue);
-  document.querySelector(".theme-switcher").innerText = switchToDarkLabel;
-};
-
-const saveThemePreference = (value) => {
-  if (localStorage.setItem) localStorage.setItem(themeKey, value);
-};
-
-window.addEventListener("DOMContentLoaded", () => {
-  const htmlElement = document.querySelector("html");
-  const currentTheme = localStorage.getItem(themeKey) || null;
-
-  if (currentTheme === darkValue) {
-    switchToDark();
-  } else if (currentTheme === lightValue) {
-    switchToLight();
-  }
-
-  document.querySelector(".theme-switcher").addEventListener("click", () => {
-    const currentMode = htmlElement.getAttribute("data-theme");
-
-    if (currentMode === lightValue) {
-      switchToDark(htmlElement);
-      saveThemePreference(darkValue);
-    } else if (currentMode === darkValue) {
-      switchToLight(htmlElement);
-      saveThemePreference(lightValue);
-    }
-  });
+button.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("theme", next);
+  } catch (e) {}
+  render();
 });
+
+prefersDark.addEventListener("change", render);
+render();

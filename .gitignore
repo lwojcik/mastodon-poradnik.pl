@@ -17,9 +17,6 @@ results
 npm-debug.log
 node_modules
 
-## Sass
-.sass-cache
-
 ## OS X
 .DS_Store
 .AppleDouble

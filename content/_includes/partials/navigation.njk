@@ -1,4 +1,4 @@
-{% set questionDataArray = collections.questionDataArray %}	
+{% set questionDataArray = collections.questionDataArray %}
 {% set currentQuestionIndex = questionDataArray|findIndexBySlug(slug) %}
 {% set previousQuestion = questionDataArray|getByIndex(currentQuestionIndex - 1) %}
 {% set nextQuestion = questionDataArray|getByIndex(currentQuestionIndex + 1) %}
@@ -17,7 +17,7 @@
 
   <div class="next">
   {% if nextQuestion %}
-    <a href="{{ nextQuestion.url }}"">{{ nextQuestion.data.title }} &rarr;</a>
+    <a href="{{ nextQuestion.url }}">{{ nextQuestion.data.title }} &rarr;</a>
   {% endif %}
   </div>
 </div>

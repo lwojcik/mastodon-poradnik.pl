@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="pl" data-theme="light">
+<html lang="pl">
   <head>
     <meta charset="utf-8">
+    <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="stylesheet" href="/css/style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{%- if title -%}{{ title }} - {% endif -%}{{ siteConfig.meta.title }}</title>
@@ -24,7 +25,6 @@
     {{ content|safe }}
 
     {% include "partials/footer.njk" %}
-    <script src="/js/whatinput.min.js"></script>
-    <script src="/js/scripts.js"></script>
+    <script src="/js/scripts.js" defer></script>
   </body>
 </html>
