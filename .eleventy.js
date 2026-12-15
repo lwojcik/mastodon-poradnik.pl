@@ -4,7 +4,6 @@ import { pathToFileURL } from "node:url";
 import markdownIt from "markdown-it";
 import { minify } from "html-minifier-terser";
 import { parse } from "node-html-parser";
-import emoji from "eleventy-plugin-emoji";
 import siteConfig from "./content/_data/siteConfig.json" with { type: "json" };
 import orderedQuestionSlugs from "./content/_data/orderedQuestionSlugs.json" with { type: "json" };
 
@@ -180,7 +179,12 @@ export default function (eleventyConfig) {
     new Date().getFullYear().toString()
   );
 
-  eleventyConfig.addPlugin(emoji);
+  // Emoji with a description for screen readers: {% emoji "⬇️", "strzałka w dół" %}
+  eleventyConfig.addShortcode(
+    "emoji",
+    (symbol, label) =>
+      `<span ${label ? `aria-label="${label}"` : 'aria-hidden="true"'} class="eleventy-emoji" role="img">${symbol}</span>`
+  );
 
   return {
     dir: {
