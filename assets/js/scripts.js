@@ -54,8 +54,10 @@ if (window.PagefindUI) {
       zero_results: "Brak wyników dla [SEARCH_TERM]",
       many_results: "[COUNT] wyników dla [SEARCH_TERM]",
       one_result: "[COUNT] wynik dla [SEARCH_TERM]",
-      alt_search: "Brak wyników dla [SEARCH_TERM]. Pokazuję wyniki dla [DIFFERENT_TERM]",
-      search_suggestion: "Brak wyników dla [SEARCH_TERM]. Spróbuj: [DIFFERENT_TERMS]",
+      alt_search:
+        "Brak wyników dla [SEARCH_TERM]. Pokazuję wyniki dla [DIFFERENT_TERM]",
+      search_suggestion:
+        "Brak wyników dla [SEARCH_TERM]. Spróbuj: [DIFFERENT_TERMS]",
       searching: "Szukam [SEARCH_TERM]…"
     }
   });

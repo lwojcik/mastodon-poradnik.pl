@@ -20,10 +20,6 @@ export default function (eleventyConfig) {
 
   eleventyConfig.setLibrary("md", markdownIt(MARKDOWN_OPTIONS));
 
-  eleventyConfig.addFilter("toHTML", (str) => {
-    return new markdownIt(MARKDOWN_OPTIONS).renderInline(str);
-  });
-
   const rewriteLocalLinks = (content, rewrite) => {
     const root = parse(content);
 
@@ -64,7 +60,10 @@ export default function (eleventyConfig) {
     if (!outputPath || !outputPath.endsWith(".html")) return content;
     return content.replace(/<a\s[^>]*?href="([^"]*)"[^>]*>/gi, (tag, href) =>
       isExternal.test(href)
-        ? tag.replace(/>$/, ' target="_self" rel="external noopener noreferrer">')
+        ? tag.replace(
+            />$/,
+            ' target="_self" rel="external noopener noreferrer">'
+          )
         : tag
     );
   });
@@ -84,25 +83,6 @@ export default function (eleventyConfig) {
     }
     return content;
   });
-
-  // eleventyConfig.addTransform("localLinks", (content, outputPath) => {
-  //   if (outputPath && outputPath.endsWith("czytaj/index.html")) {
-  //     const root = parse(content);
-  //     const links = root.querySelectorAll("a");
-  //     links.forEach((link) => {
-  //       if (!link.classList.contains("skip-localizing")) {
-  //         const href = link.getAttribute("href");
-  //         if (href && href.startsWith("/")) {
-  //           const newHref = `#${href.replace(/\//g, "")}`;
-  //           link.setAttribute("href", newHref);
-  //         }
-  //       }
-  //     });
-  //     const newContent = root.toString();
-  //     return newContent;
-  //   }
-  //   return content;
-  // });
 
   eleventyConfig.addCollection("questionDataObject", function (collectionApi) {
     const data = {};
@@ -153,8 +133,10 @@ export default function (eleventyConfig) {
   );
 
   // Pages listing the questions are as fresh as the newest question
-  eleventyConfig.addFilter("latestDate", (collection = []) =>
-    new Date(Math.max(...collection.map((item) => item.date)))
+  eleventyConfig.addFilter(
+    "latestDate",
+    (collection = []) =>
+      new Date(Math.max(...collection.map((item) => item.date)))
   );
 
   eleventyConfig.addFilter("getByIndex", (collection = [], value) => {
@@ -178,4 +160,4 @@ export default function (eleventyConfig) {
       input: "content"
     }
   };
-};
+}

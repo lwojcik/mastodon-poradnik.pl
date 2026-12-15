@@ -57,8 +57,5 @@
   "pdf": {
     "format": "A4",
     "fileName": "mastodon-poradnik.pdf"
-  },
-  "github": {
-    "questions": "https://github.com/lwojcik/mastodon-poradnik.pl/blob/main/content/questions"
   }
 }
