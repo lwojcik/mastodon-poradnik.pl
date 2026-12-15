@@ -1,0 +1,14 @@
+---js
+{
+  // Titles for the social preview images, only rendered by scripts/render-book.js
+  permalink: () => (process.env.BOOK_BUILD ? "/og.json" : false),
+  eleventyExcludeFromCollections: true
+}
+---
+[
+  {"slug": "default", "title": {{ siteConfig.translation.title | dump | safe }}}
+{%- for questionSlug in orderedQuestionSlugs %}
+{%- set question = collections.questionDataObject[questionSlug].data %},
+  {"slug": {{ question.slug | dump | safe }}, "title": {{ question.title | dump | safe }}}
+{%- endfor %}
+]

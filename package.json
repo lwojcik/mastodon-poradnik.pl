@@ -15,6 +15,7 @@
     "pregenerate-pdf": "puppeteer browsers install chrome",
     "generate-pdf": "node ./scripts/generate-book.js pdf",
     "generate-epub": "node ./scripts/generate-book.js epub",
+    "generate-og": "node ./scripts/generate-book.js og",
     "start": "eleventy --serve",
     "build": "eleventy",
     "postbuild": "npm run generate-book",

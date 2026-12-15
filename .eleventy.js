@@ -276,6 +276,9 @@ export default function (eleventyConfig) {
         .map(([name, value]) => `${name}="${escapeHtml(value)}"`)
         .join(" ")}>`;
 
+    // Social preview image: one per question, a shared one for other pages
+    const image = `${translation.url}/og/${isQuestion ? slug : "default"}.png`;
+
     const tags_ = [
       tag({ name: "description", content: description }),
       tag({ property: "og:site_name", content: meta.title }),
@@ -283,7 +286,12 @@ export default function (eleventyConfig) {
       tag({ property: "og:type", content: isQuestion ? "article" : "website" }),
       tag({ property: "og:title", content: title || meta.title }),
       tag({ property: "og:description", content: description }),
-      tag({ property: "og:url", content: url })
+      tag({ property: "og:url", content: url }),
+      tag({ property: "og:image", content: image }),
+      tag({ property: "og:image:width", content: "1200" }),
+      tag({ property: "og:image:height", content: "630" }),
+      tag({ property: "og:image:alt", content: title || translation.title }),
+      tag({ name: "twitter:card", content: "summary_large_image" })
     ];
 
     const structured = [];
@@ -295,6 +303,7 @@ export default function (eleventyConfig) {
           "@type": "Article",
           headline: title,
           description,
+          image,
           url,
           mainEntityOfPage: url,
           inLanguage: "pl",
