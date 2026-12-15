@@ -1,0 +1,20 @@
+{#- Table of contents and all questions on one page; shared by /czytaj/ and the PDF source -#}
+<h1 id="spis_tresci"><a href="#spis_tresci">Spis treści:</a></h1>
+<ul>
+{%- for questionSlug in orderedQuestionSlugs -%}
+  {%- if questionSlug != 'wstep' -%}
+  {%- set question = collections.questionDataObject[questionSlug] -%}
+    <li>
+      <a href="#{{ question.data.slug }}">{{ question.data.title }}</a>
+    </li>
+  {%- endif -%}
+{%- endfor -%}
+</ul>
+
+{%- for questionSlug in orderedQuestionSlugs -%}
+  {%- if questionSlug != 'wstep' -%}
+  {%- set question = collections.questionDataObject[questionSlug] -%}
+    <h1 id="{{ question.data.slug }}"><a href="#{{ question.data.slug }}">{{ question.data.title }}</a></h1>
+    {{ question.templateContent|localizeLinks|safe }}
+  {%- endif -%}
+{%- endfor -%}

@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import markdownIt from "markdown-it";
 import { minify } from "html-minifier-terser";
 import { parse } from "node-html-parser";
@@ -12,6 +15,16 @@ const MARKDOWN_OPTIONS = {
   typographer: true,
   breaks: true
 };
+
+// Some questions link to images on GitHub that are also shipped in assets/images.
+// Use the local copies so the site, PDF and EPUB don't depend on GitHub.
+const imagesDir = path.join(import.meta.dirname, "assets", "images");
+const githubImage =
+  /https:\/\/raw\.githubusercontent\.com\/lwojcik\/Mastodon-Poradnik\/(?:main|legacy)\/(?:assets\/images\/)?([\w.-]+)/g;
+const useLocalImages = (content, toUrl) =>
+  content.replace(githubImage, (url, file) =>
+    fs.existsSync(path.join(imagesDir, file)) ? toUrl(file) : url
+  );
 
 export default function (eleventyConfig) {
   eleventyConfig.addLayoutAlias("base", "layouts/base.njk");
@@ -67,6 +80,20 @@ export default function (eleventyConfig) {
         : tag
     );
   });
+
+  eleventyConfig.addTransform("localImages", (content, outputPath) =>
+    outputPath && outputPath.endsWith(".html")
+      ? useLocalImages(content, (file) => `/images/${file}`)
+      : content
+  );
+
+  // EPUB images are read from disk
+  eleventyConfig.addFilter("localImagesForEpub", (content) =>
+    useLocalImages(
+      content,
+      (file) => pathToFileURL(path.join(imagesDir, file)).href
+    )
+  );
 
   // Define passthrough for assets
   eleventyConfig.addPassthroughCopy({

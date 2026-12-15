@@ -51,7 +51,7 @@
     "author": "Noëlle Anthony x Łukasz Wójcik",
     "lang": "pl",
     "tocTitle": "Spis treści",
-    "cover": "https://mastodon-poradnik.pl/images/epub_cover.jpg",
+    "cover": "assets/images/epub_cover.jpg",
     "fileName": "mastodon-poradnik.epub"
   },
   "pdf": {

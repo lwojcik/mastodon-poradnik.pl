@@ -1,0 +1,67 @@
+body, body *, p, li {
+  font-family: Arial, Verdana, Helvetica, sans-serif;
+  color: #000;
+}
+
+b, strong, h1, h2, h3, h4, h5 {
+  font-family: Arial, Helvetica, Verdana, sans-serif;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 36px;
+  margin-top: 42px;
+  margin-bottom: 42px;
+  font-weight: bold;
+}
+
+h2, h3 {
+  font-weight: bolder;
+}
+
+li a,
+p a {
+  color: #005581;
+}
+
+h1 a,
+h2 a {
+  text-decoration: none;
+  color: #000;
+}
+
+.breakBefore {
+  page-break-before: always;
+}
+
+/* A heading never stays alone at the bottom of a page */
+h1, h2, h3, h4, h5 {
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 28px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+pre, code, kbd {
+  line-height: initial;
+  font-family:monospace;
+}
+
+p,
+li {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+}
+
+img.cover {
+  max-width: 75%;
+  display:block;
+  margin: 0 auto;
+}

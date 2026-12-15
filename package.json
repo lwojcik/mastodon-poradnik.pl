@@ -10,12 +10,14 @@
   "homepage": "https://mastodon-poradnik.pl",
   "scripts": {
     "debug": "DEBUG=Eleventy* eleventy --serve",
-    "generate-epub": "node ./scripts/generate-epub.js",
+    "pregenerate-book": "puppeteer browsers install chrome",
+    "generate-book": "node ./scripts/generate-book.js",
     "pregenerate-pdf": "puppeteer browsers install chrome",
-    "generate-pdf": "node ./scripts/generate-pdf.js",
+    "generate-pdf": "node ./scripts/generate-book.js pdf",
+    "generate-epub": "node ./scripts/generate-book.js epub",
     "start": "eleventy --serve",
     "build": "eleventy && pagefind --site _site",
-    "postbuild": "npm run generate-epub; npm run generate-pdf",
+    "postbuild": "npm run generate-book",
     "dev": "npm run start"
   },
   "devDependencies": {
