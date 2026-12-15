@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import * as pagefind from "pagefind";
 import markdownIt from "markdown-it";
 import { minify } from "html-minifier-terser";
 import { parse } from "node-html-parser";
@@ -93,6 +94,18 @@ export default function (eleventyConfig) {
       (file) => pathToFileURL(path.join(imagesDir, file)).href
     )
   );
+
+  // Search index: created once when the project is built or started,
+  // not again when files change while `npm start` is watching
+  let indexed = false;
+  eleventyConfig.on("eleventy.after", async ({ dir, outputMode }) => {
+    if (outputMode !== "fs" || indexed) return;
+    indexed = true;
+    const { index } = await pagefind.createIndex();
+    await index.addDirectory({ path: dir.output });
+    await index.writeFiles({ outputPath: path.join(dir.output, "pagefind") });
+    await pagefind.close();
+  });
 
   // Define passthrough for assets
   eleventyConfig.addPassthroughCopy({

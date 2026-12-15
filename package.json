@@ -16,7 +16,7 @@
     "generate-pdf": "node ./scripts/generate-book.js pdf",
     "generate-epub": "node ./scripts/generate-book.js epub",
     "start": "eleventy --serve",
-    "build": "eleventy && pagefind --site _site",
+    "build": "eleventy",
     "postbuild": "npm run generate-book",
     "dev": "npm run start"
   },
