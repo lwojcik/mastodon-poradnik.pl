@@ -1,9 +1,6 @@
 import markdownIt from "markdown-it";
 import { minify } from "html-minifier-terser";
-import { format } from "date-fns";
-import { pl } from "date-fns/locale";
 import { parse } from "node-html-parser";
-import externalLinks from "eleventy-plugin-external-links";
 import emoji from "eleventy-plugin-emoji";
 import siteConfig from "./content/_data/siteConfig.json" with { type: "json" };
 import orderedQuestionSlugs from "./content/_data/orderedQuestionSlugs.json" with { type: "json" };
@@ -61,13 +58,15 @@ export default function (eleventyConfig) {
     return content.replace(/"/g, '\\"').replace(/(\r\n|\n|\r)/gm, "");
   });
 
-  eleventyConfig.addPlugin(externalLinks, {
-    name: "external-links", // Plugin name
-    regex: /^(([a-z]+:)(?!\/\/mastodon-poradnik.pl)|(\/\/))/i, // Regex that test if href is external
-    target: "_self", // 'target' attribute for external links
-    rel: "external noopener noreferrer", // 'rel' attribute for external links
-    extensions: [".html"], // Extensions to apply transform to
-    includeDoctype: true // Default to include '<!DOCTYPE html>' at the beginning of the file
+  // External links open in the same tab and get a rel attribute
+  const isExternal = /^(([a-z]+:)(?!\/\/mastodon-poradnik.pl)|(\/\/))/i;
+  eleventyConfig.addTransform("externalLinks", (content, outputPath) => {
+    if (!outputPath || !outputPath.endsWith(".html")) return content;
+    return content.replace(/<a\s[^>]*?href="([^"]*)"[^>]*>/gi, (tag, href) =>
+      isExternal.test(href)
+        ? tag.replace(/>$/, ' target="_self" rel="external noopener noreferrer">')
+        : tag
+    );
   });
 
   // Define passthrough for assets
@@ -147,10 +146,10 @@ export default function (eleventyConfig) {
     collection.findIndex((item) => item.data.slug === value)
   );
 
-  eleventyConfig.addFilter("readableDate", (date) =>
-    format(date, "d MMMM yyyy 'r.'", {
-      locale: pl
-    })
+  const dateFormat = new Intl.DateTimeFormat("pl", { dateStyle: "long" });
+  eleventyConfig.addFilter(
+    "readableDate",
+    (date) => `${dateFormat.format(date)} r.`
   );
 
   // Pages listing the questions are as fresh as the newest question
