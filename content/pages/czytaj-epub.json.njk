@@ -1,18 +1,21 @@
----
-permalink: /czytaj/epub.json
+---js
+{
+  // Only rendered by the book scripts (scripts/render-book.js), never published
+  permalink: () => (process.env.BOOK_BUILD ? "/czytaj/epub.json" : false)
+}
 ---
 {% set licence = collections.epubDataObject["licencja-prawa-autorskie"]  %}
 [
   {
     "title": "Licencja i prawa autorskie",
-    "data": "{{ licence.templateContent|filterHtmlForEpub|safe }}"
+    "data": "{{ licence.templateContent|localImagesForEpub|filterHtmlForEpub|safe }}"
   },
   {%- for questionSlug in orderedQuestionSlugs -%}
   {%- set question = collections.questionDataObject[questionSlug] -%}
   {
     "title": "{{ question.data.title }}",
     "filename": "{{ question.data.slug }}",
-    "data": "{{ question.templateContent|localizeLinksForEpub|filterHtmlForEpub|safe }}"
+    "data": "{{ question.templateContent|localizeLinksForEpub|localImagesForEpub|filterHtmlForEpub|safe }}"
   }{%- if not loop.last %},{% endif %}
 {%- endfor -%}
 ]

@@ -9,31 +9,26 @@
   },
   "homepage": "https://mastodon-poradnik.pl",
   "scripts": {
-    "watch:sass": "sass --no-source-map --watch ./src/styles:_site/css",
-    "build:sass": "sass --no-source-map src/styles:_site/css",
-    "watch:eleventy": "eleventy --serve",
-    "build:eleventy": "eleventy",
-    "debug": "DEBUG=Eleventy* npm run watch:eleventy",
-    "generate-epub": "node ./scripts/generate-epub.js",
+    "debug": "DEBUG=Eleventy* eleventy --serve",
+    "pregenerate-book": "puppeteer browsers install chrome",
+    "generate-book": "node ./scripts/generate-book.js",
     "pregenerate-pdf": "puppeteer browsers install chrome",
-    "generate-pdf": "node ./scripts/generate-pdf.js",
-    "start": "npm-run-all build:sass --parallel watch:*",
-    "build": "npm-run-all build:*",
-    "postbuild": "npm run generate-epub; npm run generate-pdf",
+    "generate-pdf": "node ./scripts/generate-book.js pdf",
+    "generate-epub": "node ./scripts/generate-book.js epub",
+    "generate-og": "node ./scripts/generate-book.js og",
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "postbuild": "npm run generate-book",
     "dev": "npm run start"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@lesjoursfr/html-to-epub": "^6.2.3",
-    "date-fns": "^4.4.0",
-    "eleventy-plugin-emoji": "^1.1.0",
-    "eleventy-plugin-external-links": "^1.1.2",
     "html-minifier-terser": "^7.2.0",
     "markdown-it": "^15.0.3",
     "node-html-parser": "^9.0.15",
-    "npm-run-all": "^4.1.5",
+    "pagefind": "^1.6.0",
     "prettier": "^3.10.2",
-    "puppeteer": "^26.0.0",
-    "sass": "^1.108.2"
+    "puppeteer": "^26.0.0"
   }
 }

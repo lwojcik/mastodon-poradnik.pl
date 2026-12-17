@@ -4,7 +4,7 @@ layout: base
 date: git Last Modified
 ---
 
-<main class="container">
+<main>
   <nav aria-label="breadcrumb">
     <ul>
       <li><a href="/">Strona główna</a></li>
@@ -13,18 +13,16 @@ date: git Last Modified
     </ul>
   </nav>
 
-  <article id="content">
+  <article id="content" data-pagefind-body>
     <header>
       <h1>{{ title }}</h1>
     </header>
+    {%- if searchKeywords[slug] %}
+    <span hidden data-pagefind-weight="20" data-pagefind-meta="keywords">{{ searchKeywords[slug] | join(", ") }}</span>
+    {%- endif %}
     {{ content | safe }}
-    <footer>
+    <footer data-pagefind-ignore>
       {% include "partials/navigation.njk" %}
-
-      <div class="question-footer">
-        <p>Ostatnio zmodyfikowano: {{ page.date|readableDate }}</p>
-        <p><a href="{{ siteConfig.github.questions }}/{{ slug }}.md">Zaproponuj zmianę</a></p>
-      </div>
     </footer>
   </article>
 </main>

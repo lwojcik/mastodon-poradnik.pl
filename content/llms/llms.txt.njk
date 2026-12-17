@@ -1,0 +1,23 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{%- set url = siteConfig.translation.url -%}
+# {{ siteConfig.translation.title }}
+
+> Polskojęzyczny poradnik o Mastodonie i fediwersum w formie pytań i odpowiedzi. Tłumaczenie "{{ siteConfig.original.title }}", rozwijane niezależnie od oryginału. Licencja MIT.
+
+Każde pytanie jest dostępne jako strona HTML i jako czysty Markdown (adres strony z końcówką .md).
+
+## Pytania i odpowiedzi
+{% for questionSlug in orderedQuestionSlugs %}
+{%- set question = collections.questionDataObject[questionSlug].data %}
+- [{{ question.title }}]({{ url }}/{{ question.slug }}.md)
+{%- endfor %}
+
+## Optional
+
+- [Cały poradnik w jednym pliku]({{ url }}/llms-full.txt)
+- [Spis pytań (HTML)]({{ url }}/pytania/)
+- [Plik EPUB]({{ url }}/mastodon-poradnik.epub)
+- [Plik PDF]({{ url }}/mastodon-poradnik.pdf)

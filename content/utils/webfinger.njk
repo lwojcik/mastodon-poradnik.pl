@@ -5,7 +5,7 @@ eleventyExcludeFromCollections: true
 ---
 
 {#- handle format: @username@server -#}
-{%- set handleParts = siteConfig.translation.author.mastodon.en.handle.split("@") -%}
+{%- set handleParts = siteConfig.translation.author.mastodon.handle.split("@") -%}
 {%- set username = handleParts[1] -%}
 {%- set server = handleParts[2] -%}
 

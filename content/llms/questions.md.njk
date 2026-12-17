@@ -1,0 +1,13 @@
+---
+pagination:
+  data: collections.questionDataArray
+  size: 1
+  alias: question
+permalink: "/{{ question.data.slug }}.md"
+eleventyExcludeFromCollections: true
+---
+# {{ question.data.title }}
+
+Źródło: {{ siteConfig.translation.url }}/{{ question.data.slug }}/
+
+{{ question.inputPath | rawMarkdown | renderContent("liquid", { siteConfig: siteConfig }) | safe }}

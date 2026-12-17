@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Mastodon Poradnik"
+    "title": "Mastodon Poradnik",
+    "description": "Polskojęzyczny poradnik o Mastodonie i fediwersum w formie pytań i odpowiedzi."
   },
   "original": {
     "title": "An Increasingly Less-Brief Guide to Mastodon",
@@ -39,37 +40,21 @@
       "name": "Łukasz Wójcik",
       "url": "https://lukaszwojcik.net",
       "mastodon": {
-        "en": {
-          "url": "https://hachyderm.io/@lukem",
-          "handle": "@lukem@hachyderm.io"
-        }
+        "url": "https://hachyderm.io/@lukem",
+        "handle": "@lukem@hachyderm.io"
       }
     }
-  },
-  "search": {
-    "engine": {
-      "name": "DuckDuckGo",
-      "url": "https://duckduckgo.com/"
-    },
-    "action": "https://duckduckgo.com",
-    "domain": "mastodon-poradnik.pl",
-    "placeholder": "Wyszukaj…",
-    "label": "Wyszukaj w poradniku za pomocą DuckDuckGo",
-    "submit": "Szukaj"
   },
   "epub": {
     "title": "Niezbyt zwięzłe wprowadzenie do Mastodona",
     "author": "Noëlle Anthony x Łukasz Wójcik",
     "lang": "pl",
     "tocTitle": "Spis treści",
-    "cover": "https://mastodon-poradnik.pl/images/epub_cover.jpg",
+    "cover": "assets/images/epub_cover.jpg",
     "fileName": "mastodon-poradnik.epub"
   },
   "pdf": {
     "format": "A4",
     "fileName": "mastodon-poradnik.pdf"
-  },
-  "github": {
-    "questions": "https://github.com/lwojcik/mastodon-poradnik.pl/blob/main/content/questions"
   }
 }

@@ -1,0 +1,18 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+{%- set url = siteConfig.translation.url -%}
+# {{ siteConfig.translation.title }}
+
+> Polskojęzyczny poradnik o Mastodonie i fediwersum w formie pytań i odpowiedzi. Tłumaczenie "{{ siteConfig.original.title }}", rozwijane niezależnie od oryginału. Licencja MIT.
+{% for questionSlug in orderedQuestionSlugs %}
+{%- set question = collections.questionDataObject[questionSlug] %}
+---
+
+## {{ question.data.title }}
+
+Źródło: {{ url }}/{{ question.data.slug }}/
+
+{{ question.inputPath | rawMarkdown | renderContent("liquid", { siteConfig: siteConfig }) | demoteHeadings | safe }}
+{% endfor %}

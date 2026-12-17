@@ -1,0 +1,198 @@
+{
+  "przeniesienie-konta": [
+    "zmiana serwera",
+    "zmiana instancji",
+    "przeprowadzka",
+    "migracja konta"
+  ],
+  "wybor-instancji": [
+    "jaki serwer wybrać",
+    "rejestracja",
+    "założenie konta",
+    "gdzie się zarejestrować"
+  ],
+  "wybor-instancji-polska": [
+    "polski serwer",
+    "polskie instancje",
+    "rejestracja"
+  ],
+  "wybor-instancji-zagranica": [
+    "zagraniczny serwer",
+    "angielski serwer",
+    "inne języki"
+  ],
+  "zmiana-loginu": [
+    "zmiana nazwy użytkownika",
+    "zmiana nicku",
+    "zmiana adresu konta",
+    "nazwa konta"
+  ],
+  "jak-znalezc-ludzi-z-twittera": [
+    "szukanie znajomych",
+    "import obserwowanych",
+    "eksport z Twittera",
+    "znajdź znajomych"
+  ],
+  "wyciszanie-podbic": ["boost", "retweet", "RT", "ukryj podbicia"],
+  "cytowanie-wpisow": ["cytat", "quote tweet", "QT", "cytowanie"],
+  "rodzaje-wpisow": [
+    "toot",
+    "tweet",
+    "widoczność wpisu",
+    "wiadomość prywatna",
+    "DM"
+  ],
+  "ustawienia-prywatnosci": [
+    "kto widzi moje wpisy",
+    "widoczność",
+    "ukryte konto",
+    "prywatna wiadomość"
+  ],
+  "prywatnosc-na-mastodonie": [
+    "kto widzi moje wpisy",
+    "widoczność",
+    "ukryte konto",
+    "prywatna wiadomość"
+  ],
+  "konto-prywatne": ["zablokowane konto", "kłódka", "prośba o obserwowanie"],
+  "ukrywanie-i-blokowanie": [
+    "blokowanie użytkownika",
+    "wyciszenie",
+    "usunąć obserwującego",
+    "nękanie"
+  ],
+  "czy-mnie-wyciszono-lub-zablokowano": [
+    "czy mnie zablokował",
+    "shadowban",
+    "blokada"
+  ],
+  "lamanie-zasad": ["zgłoszenie", "zgłosić użytkownika", "moderacja", "spam"],
+  "edycja-wpisow": [
+    "usunąć wpis",
+    "skasować wpis",
+    "literówka",
+    "poprawić wpis"
+  ],
+  "limit-znakow": ["długi wpis", "zbyt długi post", "ograniczenie długości"],
+  "jak-dzialaja-filtry": [
+    "wyciszanie słów",
+    "ukrywanie słów",
+    "blacklista",
+    "filtr słów kluczowych"
+  ],
+  "jak-dzialaja-hasztagi": ["hashtag", "tagi", "obserwowanie tagów"],
+  "co-oznacza-cw": [
+    "content warning",
+    "ostrzeżenie o treści",
+    "spoiler",
+    "NSFW"
+  ],
+  "wrazliwa-zawartosc": [
+    "NSFW",
+    "zawartość wrażliwa",
+    "ukrywanie obrazka",
+    "ikona oka"
+  ],
+  "opis-zawartosci-obrazka": [
+    "alt text",
+    "tekst alternatywny",
+    "opis zdjęcia",
+    "ALT"
+  ],
+  "dlaczego-warto-opisywac-obrazki": [
+    "alt text",
+    "tekst alternatywny",
+    "dostępność",
+    "niewidomi"
+  ],
+  "jak-uzywac-emoji": ["emotikony", "custom emoji", "własne emoji"],
+  "emoji-z-innej-instancji": ["emotikony", "custom emoji", "własne emoji"],
+  "wyszukiwanie": [
+    "szukanie",
+    "wyszukiwarka wpisów",
+    "znajdź wpis",
+    "full text search"
+  ],
+  "kanaly-na-zywo": [
+    "oś czasu",
+    "timeline",
+    "feed",
+    "kanał lokalny",
+    "kanał federacyjny",
+    "algorytm"
+  ],
+  "czym-jest-fediwersum": [
+    "fediverse",
+    "federacja",
+    "zdecentralizowany",
+    "ActivityPub"
+  ],
+  "mastodon-a-twitter": [
+    "zamiennik Twittera",
+    "alternatywa dla X",
+    "różnice",
+    "porównanie"
+  ],
+  "mastodon-a-email": [
+    "adres konta",
+    "login i serwer",
+    "poczta",
+    "porównanie z e-mailem"
+  ],
+  "weryfikacja-na-mastodonie": [
+    "niebieski znaczek",
+    "zweryfikowane konto",
+    "ptaszek",
+    "weryfikacja linku"
+  ],
+  "metadane-na-mastodonie": [
+    "niebieski znaczek",
+    "zweryfikowane konto",
+    "ptaszek",
+    "weryfikacja linku"
+  ],
+  "marka-na-mastodonie": ["firma", "biznes", "instytucja", "profil firmowy"],
+  "mastodon-w-telefonie": ["aplikacja mobilna", "Android", "iOS", "iPhone"],
+  "interfejsy-mastodona": [
+    "klient",
+    "aplikacja",
+    "wygląd",
+    "zaawansowany interfejs"
+  ],
+  "wiele-kont": ["drugie konto", "przełączanie kont", "kilka profili"],
+  "kopie-zapasowe": ["backup", "eksport danych", "archiwum", "pobranie danych"],
+  "nawigacja-klawiatura": [
+    "skróty klawiszowe",
+    "skróty klawiaturowe",
+    "hotkeys"
+  ],
+  "etykieta-na-mastodonie": [
+    "netykieta",
+    "dobre praktyki",
+    "jak się zachowywać"
+  ],
+  "kultura-na-mastodonie": [
+    "netykieta",
+    "dobre praktyki",
+    "jak się zachowywać"
+  ],
+  "polubienia-na-serwerach": [
+    "ulubione",
+    "serduszko",
+    "gwiazdka",
+    "fav",
+    "like"
+  ],
+  "brakujace-funkcje": [
+    "fork Mastodona",
+    "Pleroma",
+    "Misskey",
+    "inne oprogramowanie"
+  ],
+  "dodatkowe-funkcje": [
+    "fork Mastodona",
+    "Glitch",
+    "Pleroma",
+    "inne oprogramowanie"
+  ]
+}
