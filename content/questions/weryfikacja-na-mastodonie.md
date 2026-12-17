@@ -3,8 +3,8 @@ title: Jak mogę uzyskać weryfikację na Mastodonie?
 slug: weryfikacja-na-mastodonie
 ---
 
-**[!!!]** W przeciwieństwie do Twittera / X, Mastodon nie posiada wbudowanego mechanizmu weryfikacji. Jesteś tym, za kogo się podajesz, a my Ci wierzymy. Jeżeli widzisz kogoś ze znaczkiem wyglądającym jak ikonka weryfikacji na Twitterze, to ta osoba po prostu dodała emoji do wyświetlanej nazwy.
+Mastodon nie posiada mechanizmu weryfikacji takiego jak Facebook czy X (Twitter). Jesteś tym, za kogo się podajesz. Jeżeli widzisz kogoś ze znaczkiem wyglądającym jak ikonka weryfikacji, to ta osoba dodała sobie emoji do wyświetlanej nazwy.
 
-Na niektórych instancjach może być wymagane potwierdzenie tożsamości przed założeniem konta, rejestracja za pomocą innej sieci społecznościowej albo inna forma weryfikacji tożsamości. Są to jednak **wyjątki od reguły**.
+Na niektórych instancjach może być wymagane potwierdzenie tożsamości przed założeniem konta, rejestracja za pomocą innej sieci społecznościowej, aktywacja konta przez administrację albo inna forma weryfikacji. Są to jednak sporadyczne przypadki.
 
-**Jeżeli ktoś podaje się za Ciebie, skontaktuj się z administracją instancji, z której korzysta ta osoba, aby rozwiązać ten problem.**
+**Jeżeli ktoś podaje się za Ciebie, zgłoś to administracji serwera, z którego korzysta ta osoba.**
